@@ -14,7 +14,6 @@ dropsRouter.get('/', (_req: Request, res: Response) => {
   }
 });
 
-// POST /api/drops/refresh — принудительный запуск сканирования сети
 dropsRouter.post('/refresh', async (_req: Request, res: Response) => {
   try {
     const result = await crawlNetworkDrops();

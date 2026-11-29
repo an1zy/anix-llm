@@ -898,8 +898,8 @@ export async function crawlNetworkDrops(): Promise<{ added: number; updated: num
           updated++;
         }
       }
-    } catch {
-      // Игнорируем внешние таймауты
+    } catch (err) {
+      console.warn('[DropsCrawler] Coarena sync failed:', err);
     }
 
     // 2. Опрос OpenRouter: заменяем актуальным списком :free моделей (без бесконечного мерджа)
@@ -922,8 +922,8 @@ export async function crawlNetworkDrops(): Promise<{ added: number; updated: num
           }
         }
       }
-    } catch {
-      // Игнорируем сетевые сбои
+    } catch (err) {
+      console.warn('[DropsCrawler] OpenRouter sync failed:', err);
     }
 
     // 3. Синхронизация с эталонным реестром mnfst/awesome-free-llm-apis
@@ -974,7 +974,6 @@ export function getDropsRadarState(): DropsRadarState {
   const meta = loadPersistedMeta();
   const lastScan = meta.lastScannedAt;
   const lastScanMs = Date.parse(lastScan) || Date.now();
-  // nextScanAt вычисляется строго от времени последнего скана (+24ч)
   const nextScanAt = new Date(lastScanMs + 24 * 60 * 60 * 1000).toISOString();
 
   const activeCount = cachedDrops.filter(d => d.status === 'active').length;

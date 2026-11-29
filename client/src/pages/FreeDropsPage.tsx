@@ -178,7 +178,6 @@ export default function FreeDropsPage() {
         }),
       });
     } else {
-      // Для кастомных раздач (Coarena AI и др.) всегда используем /api/keys/custom с baseUrl и моделями
       await apiFetch('/api/keys/custom', {
         method: 'POST',
         body: JSON.stringify({
